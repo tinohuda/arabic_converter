@@ -1,0 +1,45 @@
+<?php
+
+/**
+ * @file
+ * Primary module file for Arabic Converter.
+ */
+
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Render\BubbleableMetadata;
+
+
+
+
+
+/**
+ * Implements hook_token_info().
+ */
+function arabic_converter_token_info(): array {
+  // This can be expanded later if specific tokens are needed.
+  return [];
+}
+
+/**
+ * Implements hook_tokens().
+ *
+ * This now has the correct signature for Drupal 10.
+ */
+function arabic_converter_tokens(string $type, array $tokens, array $data, array $options, BubbleableMetadata $bubbleable_metadata): array {
+  $replacements = [];
+  $token_service = \Drupal::token();
+  $arabic_converter_service = \Drupal::service('arabic_converter.converter');
+  foreach ($tokens as $name => $original) {
+    if (str_ends_with($name, ':arabic')) {
+      $base_token_name = substr($name, 0, -7);
+      $base_token = '[' . $type . ':' . $base_token_name . ']';
+      $value = $token_service->replace($base_token, $data, $options, $bubbleable_metadata);
+      if ($value !== '' && $value !== $base_token) {
+        $arabic_text = $arabic_converter_service->transliterate($value);
+        $rtl_markup = '<div dir="rtl" class="arabic-text">' . $arabic_text . '</div>';
+        $replacements[$original] = Markup::create($rtl_markup);
+      }
+    }
+  }
+  return $replacements;
+}

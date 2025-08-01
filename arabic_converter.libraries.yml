@@ -1,0 +1,7 @@
+converter:
+  css:
+    theme:
+      css/arabic-converter.css: {}
+  dependencies:
+    - core/drupal
+    - core/once

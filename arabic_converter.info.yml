@@ -1,0 +1,5 @@
+name: Arabic Converter
+type: module
+description: 'Provides a token, and a Views field to display text as RTL (Arabic style).'
+package: Custom
+core_version_requirement: ^9 || ^10

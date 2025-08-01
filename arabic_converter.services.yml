@@ -1,0 +1,3 @@
+services:
+  arabic_converter.converter:
+    class: Drupal\arabic_converter\ArabicConverter

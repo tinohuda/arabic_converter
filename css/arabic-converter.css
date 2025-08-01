@@ -1,0 +1,5 @@
+.arabic-text {
+  font-family: "Noto Naskh Arabic", "Amiri", "Scheherazade New", "Traditional Arabic", "Times New Roman", serif;
+  line-height: 1.6;
+  font-size: 1.1em; /* Slightly larger for readability */
+}

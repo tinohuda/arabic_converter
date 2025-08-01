@@ -1,0 +1,6 @@
+arabic_converter.settings_form:
+  title: 'Arabic Converter'
+  description: 'Configure settings for the Arabic Converter module.'
+  parent: 'system.admin_config_regional'
+  route_name: 'arabic_converter.settings_form'
+  weight: 10

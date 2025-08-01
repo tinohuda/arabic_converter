@@ -1,0 +1,7 @@
+arabic_converter.settings_form:
+  path: '/admin/config/regional/arabic-converter'
+  defaults:
+    _form: '\Drupal\arabic_converter\Form\ArabicConverterSettingsForm'
+    _title: 'Arabic Converter Settings'
+  requirements:
+    _permission: 'administer arabic converter'
